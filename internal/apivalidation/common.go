@@ -82,7 +82,7 @@ func ValidateName(s string) error {
 
 // ValidateResources reports the first problem with a profile's resource
 // requirements. A nil or empty value is valid: omitted cpu and memory limits
-// default to 1 CPU (1000m) and 512Mi when the ActorTemplate is built.
+// default to 1 CPU (1000m) and 4Gi when the ActorTemplate is built.
 func ValidateResources(reqs *v1alpha1.ResourcesSpec) error {
 	return validateResources("spec.profile.resources", reqs)
 }

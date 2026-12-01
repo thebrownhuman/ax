@@ -150,14 +150,14 @@ func TestResolveProfileTemplate(t *testing.T) {
 		t.Errorf("fidelity = %v, want %v", tmpl1.GetSnapshotConfig().GetPreferredFidelity(), controller.DefaultProfileSnapshotFidelity)
 	}
 
-	// Omitted CPU/memory equivalent to Substrate's defaults (1000m, 512Mi) hash identically.
+	// Omitted CPU/memory equivalent to Substrate's defaults (1000m, 4Gi) hash identically.
 	_, nOmitted, _, err := controller.ResolveProfileTemplate("default", &v1alpha1.Profile{Image: "img@sha256:abc"}, "runner@sha256:r1")
 	if err != nil {
 		t.Fatal(err)
 	}
 	_, nExplicitDefault, _, err := controller.ResolveProfileTemplate("default", &v1alpha1.Profile{
 		Image:     "img@sha256:abc",
-		Resources: &v1alpha1.ResourcesSpec{Limits: &v1alpha1.ResourceList{Cpu: "1000m", Memory: "512Mi"}},
+		Resources: &v1alpha1.ResourcesSpec{Limits: &v1alpha1.ResourceList{Cpu: "1000m", Memory: "4Gi"}},
 	}, "runner@sha256:r1")
 	if err != nil {
 		t.Fatal(err)

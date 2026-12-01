@@ -615,7 +615,7 @@ func TestIsTransientError(t *testing.T) {
 func TestBuildActorTemplate_Resources(t *testing.T) {
 	limits := &ateapipb.ResourceRequirements{Limits: &ateapipb.Resources{
 		CpuMillicores: 2000,
-		MemoryBytes:   4 << 30,
+		MemoryBytes:   8 << 30,
 	}}
 	tmpl := BuildActorTemplate("default", "task-tmpl-01234567", "ghcr.io/my-org/agent@sha256:abc", "", nil, "", limits)
 	if !proto.Equal(tmpl.GetResources(), limits) {
@@ -623,10 +623,11 @@ func TestBuildActorTemplate_Resources(t *testing.T) {
 	}
 
 	// Without explicit limits the template carries the default CPU and memory
-	// limits required by Substrate.
+	// limits required by Substrate. The memory default must fit agent images
+	// such as Antigravity, which need 4Gi.
 	wantDefault := &ateapipb.ResourceRequirements{Limits: &ateapipb.Resources{
-		CpuMillicores: DefaultCPUMillicores,
-		MemoryBytes:   DefaultMemoryBytes,
+		CpuMillicores: 1000,
+		MemoryBytes:   4 << 30,
 	}}
 	tmpl = BuildActorTemplate("default", "task-tmpl-01234567", "ghcr.io/my-org/agent@sha256:abc", "", nil, "", nil)
 	if !proto.Equal(tmpl.GetResources(), wantDefault) {

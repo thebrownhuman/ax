@@ -285,9 +285,9 @@ const (
 	// DefaultCPUMillicores is the default CPU limit (1 core) applied to an
 	// ActorTemplate when a Task omits spec.resources.limits.cpu.
 	DefaultCPUMillicores int64 = 1000
-	// DefaultMemoryBytes is the default memory limit (512 MiB) applied to an
+	// DefaultMemoryBytes is the default memory limit (4 GiB) applied to an
 	// ActorTemplate when a Task omits spec.resources.limits.memory.
-	DefaultMemoryBytes int64 = 512 << 20
+	DefaultMemoryBytes int64 = 4 << 30
 )
 
 // BuildActorTemplate constructs a Substrate ActorTemplate based on the standard ate-env specification.
