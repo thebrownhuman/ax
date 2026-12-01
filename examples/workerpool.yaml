@@ -29,6 +29,11 @@
 #
 # Substrate requires every pool to name its sandbox class. Leaving out
 # `configRef` uses the platform's default gVisor SandboxConfig.
+#
+# A worker only takes a task whose limits fit inside its own, with some
+# memory to spare. The limits below fit the starter agent tasks (2 CPU,
+# 4Gi). Raise them for bigger tasks, or the task fails with
+# `no worker has room for the actor`.
 apiVersion: ate.dev/v1
 kind: WorkerPool
 metadata:
@@ -45,5 +50,5 @@ spec:
         cpu: "250m"
         memory: "1Gi"
       limits:
-        cpu: "1"
-        memory: "1Gi"
+        cpu: "2"
+        memory: "6Gi"
